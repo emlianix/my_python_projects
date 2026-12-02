@@ -1,3 +1,5 @@
+![Projects banner](graphics/3-terminal.png)
+
 # 🐍 my_python_projects
 
 My first public repo: a collection of small Python projects I build while learning the language. Some are for fun, one solves a real task from my job.
