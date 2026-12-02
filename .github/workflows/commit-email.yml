@@ -1,0 +1,30 @@
+name: Email on push
+
+on:
+  push:
+    branches: ["**"]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send email
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          to: ${{ secrets.MAIL_TO }}
+          from: GitHub <${{ secrets.MAIL_USERNAME }}>
+          subject: "[${{ github.repository }}] push to ${{ github.ref_name }} by ${{ github.actor }}"
+          body: |
+            Repo: ${{ github.repository }}
+            Branch: ${{ github.ref_name }}
+            Pusher: ${{ github.actor }}
+
+            Latest commit:
+            ${{ github.event.head_commit.message }}
+
+            Changes: ${{ github.event.compare }}
