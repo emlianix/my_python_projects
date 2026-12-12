@@ -1,3 +1,5 @@
+from math import sqrt
+
 name = input()
 clss = input()
 health = int(input())
@@ -61,3 +63,13 @@ print()
 print(f'Вес до обмена: {round(total_weight_before, 2)}')
 print(f'Золото: {gold}, Серебро: {silver}, Медь: {copper}')
 print(f'Вес после обмена: {round(total_weight_after, 2)}')
+
+x1 = float(input())
+y1 = float(input())
+x2 = float(input())
+y2 = float(input())
+
+distance = sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
+
+print('=== Я свободен! ===')
+print(f'Расстояние между мной ({x1}; {y1}) и ближайшим поселением ({x2}; {y2}) составляет {distance:.2f} точек')
