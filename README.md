@@ -8,10 +8,9 @@ My first public repo: a collection of small Python projects I build while learni
 
 | File | What it does |
 |------|--------------|
-| `cashflow.py` | A cashflow-style board game: manage money, make decisions, build income. |
 | `tic_tac_toe.py` | Classic Tic-Tac-Toe in Python. |
-| `sales.py` | Calculates sales commission. I use it at work. |
-| `temp/` | Small game experiments and sketches. Some may grow into full projects later. |
+| `sales.py` & `sales_en.py`| Calculates sales commission. I use it at work. |
+| `text_rpg.py` | Small text-based RPG game |
 
 ## ▶️ How to run
 
@@ -36,8 +35,8 @@ Replace the file name with any script from the table.
 
 - [ ] Add comments and docstrings to every script
 - [ ] Improve the games (better UI, replay option)
-- [ ] Move finished experiments from `temp/` into their own files
 - [ ] Add screenshots or demo output
+<!--- [ ] Move finished experiments from `temp/` into their own files-->
 
 ## 📝 Notes
 
