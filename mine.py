@@ -8,3 +8,4 @@ if sick_days >= total_days:
     print("Чувствуете? Брехней попахивает!")
 else:
     print(f"Руда: {ore_per_day * (total_days - sick_days)}")
+    
