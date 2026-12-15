@@ -1,34 +1,36 @@
 from math import sqrt
 
-name = input()
-clss = input()
-health = int(input())
-armor = int(input())
-base_dmg = float(input())
+name = input("Name: ")
+clss = input("Class: ")
+health = int(input("Health: "))
+armor = int(input("Armor: "))
+base_dmg = float(input("Base damage: "))
 
-print('=== Создание героя ===')
 print()
-print(f'Имя: {name}')
-print(f'Класс: {clss}')
-print(f'Здоровье: {health}, Броня: {armor}, Урон: {base_dmg}')
+print("=== Hero creation ===")
+print(f"Name: {name}")
+print(f"Class: {clss}")
+print(f"Health: {health}, Armor: {armor}, Damage: {base_dmg}")
 
-guard_health = int(input())
-guard_armor = int(input())
-guard_base_dmg = float(input())
+print()
+guard_health = int(input("Guard health: "))
+guard_armor = int(input("Guard armor: "))
+guard_base_dmg = float(input("Guard damage: "))
 magic_dmg = base_dmg * 1.5 - guard_armor
 
 guard_health -= max(0, magic_dmg)
 guard_attack_dmg = guard_base_dmg * 1.2 - armor
-
 health -= max(0, guard_attack_dmg)
-print(f'=== Магическое противостояние ===')
-print()
-print(f'{name} использовал магическую атаку и нанёс стражнику {max(0, magic_dmg):.1f} урона!')
-print(f'Здоровье стражника теперь: {guard_health:.1f}')
-print(f'Стражник атаковал героя и нанёс {max(0, guard_attack_dmg):.1f} урона!')
-print(f'Здоровье героя теперь: {max(0, health):.1f}')
 
-copper_initial = int(input().strip())
+print()
+print(f"=== Magical confrontation ===")
+print(f"{name} used a magic attack and dealt {max(0, magic_dmg):.1f} damage to the guard!")
+print(f"The guard's health is now: {max(0, guard_health):.1f}")
+print(f"The guard attacked the hero and dealt {max(0, guard_attack_dmg):.1f} damage!")
+print(f"The hero's health is now: {max(0, health):.1f}")
+
+print()
+copper_initial = int(input("Loot: ").strip())
 
 # Курс обмена
 copper_silver = 28
@@ -57,42 +59,44 @@ total_weight = (
 )
 
 # 4. Вывод результата
-print('=== Лут ===')
 print()
-print(f'Вес до обмена: {round(total_weight_before, 2)}')
-print(f'Золото: {gold}, Серебро: {silver}, Медь: {copper}')
-print(f'Вес после обмена: {round(total_weight, 2)}')
+print("=== Loot ===")
+print(f"Weight before exchange: {round(total_weight_before, 2)}")
+print(f"Gold: {gold}, Silver: {silver}, Copper: {copper}")
+print(f"Weight after exchange: {round(total_weight, 2)}")
 
-x1 = float(input())
-y1 = float(input())
-x2 = float(input())
-y2 = float(input())
+print()
+x1 = float(input("My x coordinates: "))
+y1 = float(input("My y coordinates: "))
+x2 = float(input("Nearest settlement x: "))
+y2 = float(input("Nearest settlement y: "))
 distance = sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
 
-print('=== Я свободен! ===')
 print()
-print(f'Расстояние между мной ({x1}; {y1}) и ближайшим поселением ({x2}; {y2}) составляет {distance:.2f} точек')
+print("=== I'm free! ===")
+print(f"The distance between me ({x1}; {y1}) and the nearest settlement ({x2}; {y2}) is {distance:.2f} units")
 
-n1 = int(input())
-p1 = int(input())
-n2 = int(input())
-p2 = int(input())
-n3 = int(input())
-p3 = int(input())
+n1 = int(input("Number of grass 1 stems: "))
+p1 = int(input("Single stem of grass 1 cost (in copper): "))
+n2 = int(input("Number of grass 2 stems: "))
+p2 = int(input("Single stem of grass 2 cost (in copper): "))
+n3 = int(input("Number of grass 3 stems: "))
+p3 = int(input("Single stem of grass 3 cost (in copper): "))
 
 profit1 = n1 * p1
 profit2 = n2 * p2
 profit3 = n3 * p3
 max_profit = max(profit1, profit2, profit3)
 
-print("=== Травушки-муравушки ===")
 print()
-print(f'Ожидаемая прибыль: {max_profit} медяков')
+print("=== Grasses and herbs ===")
+print(f"Expected profit: {max_profit} copper")
 
 # --- ввод требований стражников ---
-gold_tax = int(input())
-silver_tax = int(input())
-copper_tax = int(input())
+print()
+gold_tax = int(input("Tax in gold: "))
+silver_tax = int(input("Tax in silver: "))
+copper_tax = int(input("Tax in copper: "))
 
 # --- сколько не хватает ---
 lack_gold = max(0, gold_tax - gold)
@@ -100,12 +104,13 @@ lack_silver = max(0, silver_tax - silver)
 lack_copper = max(0, copper_tax - copper)
 
 # --- вывод ---
-print('=== Дай грош - не отгребёшь ===')
 print()
-print(f"Требуемая сумма: Золотые: {gold_tax}, Серебряные: {silver_tax}, Медные: {copper_tax}")
-print(f"Не хватает: Золотые: {lack_gold}, Серебряные: {lack_silver}, Медные: {lack_copper}")
+print("=== Give a penny! ===")
+print(f"Required amount: Gold: {gold_tax}, Silver: {silver_tax}, Copper: {copper_tax}")
+print(f"Missing: Gold: {lack_gold}, Silver: {lack_silver}, Copper: {lack_copper}")
 
-new_name = input()
+print()
+new_name = input("New name: ")
 
 # всё богатство в меди + прибыль от травы
 total_copper = gold * copper_gold + silver * copper_silver + copper + max_profit
@@ -125,9 +130,9 @@ total_weight_after = (
     copper * weight_c
 )
 
-print(f'=== Итог приключения ===')
 print()
-print(f'Новое имя героя: {new_name}')
-print(f'Оставшееся здоровье: {round(health, 1)}')
-print(f'Золотые: {gold}, Серебряные: {silver}, Медные: {copper}')
-print(f'Общий вес инвентаря: {round(total_weight_after, 2)} единиц')
+print(f"=== The outcome of the adventure ===")
+print(f"Hero new name: {new_name}")
+print(f"Remaining health: {round(health, 1)}")
+print(f"Gold: {gold}, Silver: {silver}, Copper: {copper}")
+print(f"Total weight of equipment: {round(total_weight_after, 2)} units")

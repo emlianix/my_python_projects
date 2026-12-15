@@ -9,7 +9,7 @@ My first public repo: a collection of small Python projects I build while learni
 | File | What it does |
 |------|--------------|
 | `tic_tac_toe.py` | Classic Tic-Tac-Toe in Python. |
-| `sales.py` & `sales_en.py`| Calculates sales commission. I use it at work. |
+| `sales.py` & `sales_ru.py`| Calculates sales commission. I use it at work. |
 | `text_rpg.py` | Small text-based RPG game |
 
 ## ▶️ How to run
